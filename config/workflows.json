@@ -1,0 +1,701 @@
+{
+  "schema_version": "1.0",
+  "workflows": {
+    "ip-setup": {
+      "scope": "account",
+      "category": "profile",
+      "defaults": {
+        "include_language": true,
+        "include_visual": true,
+        "generate_style_sample": false
+      },
+      "stages": [
+        {
+          "id": "ip-diagnosis",
+          "agent_id": "ip-full-cycle-advisor",
+          "objective": "核对 IP 资料并仅交付四维解体诊断",
+          "outputs": {
+            "ip-diagnosis": "md"
+          },
+          "gate": "ip-diagnosis-accepted",
+          "required_options": [
+            "content_direction",
+            "existing_audience",
+            "goal"
+          ]
+        },
+        {
+          "id": "ip-rebuild",
+          "agent_id": "ip-full-cycle-advisor",
+          "objective": "重建核心定位、差异化、口号和五层人设",
+          "outputs": {
+            "ip-positioning": "md",
+            "persona": "md"
+          },
+          "gate": "ip-positioning-accepted"
+        },
+        {
+          "id": "ip-planning",
+          "agent_id": "ip-full-cycle-advisor",
+          "objective": "交付受众与内容规划，并整理原顾问的四模块方案",
+          "outputs": {
+            "audience-profile": "md",
+            "ip-content-plan": "md",
+            "ip-advisory": "md"
+          }
+        },
+        {
+          "id": "language-analysis",
+          "agent_id": "ip-language-style",
+          "objective": "拆解获授权的录音或转写，保留原业务 JSON",
+          "outputs": {
+            "language-style": "json"
+          },
+          "gate": "language-style-accepted",
+          "when": {
+            "include_language": true
+          },
+          "require_input": true
+        },
+        {
+          "id": "language-sample",
+          "agent_id": "ip-language-style",
+          "objective": "按明确的生成指令提供语言迁移样例",
+          "outputs": {
+            "language-sample": "json"
+          },
+          "when": {
+            "include_language": true,
+            "generate_style_sample": true
+          },
+          "required_options": [
+            "style_sample_brief"
+          ]
+        },
+        {
+          "id": "visual-analysis",
+          "agent_id": "visual-style",
+          "objective": "读取真实参考截图，交付配色、封面与视频包装规范",
+          "outputs": {
+            "visual-style": "md"
+          },
+          "when": {
+            "include_visual": true
+          },
+          "require_input": true
+        }
+      ]
+    },
+    "daily-research": {
+      "scope": "topic",
+      "category": "research",
+      "defaults": {
+        "topic_count": 5
+      },
+      "stages": [
+        {
+          "id": "trend-research",
+          "agent_id": "trend-analysis",
+          "objective": "检索平台热点、行业热点和对标案例，记录日期与证据缺口",
+          "outputs": {
+            "trend-report": "md",
+            "trend-evidence": "json"
+          },
+          "require_verified": true,
+          "content_state": "researching"
+        },
+        {
+          "id": "topic-candidates",
+          "agent_id": "content-topic-planner",
+          "objective": "交付候选选题与八维评价，等待用户选择一项",
+          "outputs": {
+            "topic-candidates": "json",
+            "topic-report": "md"
+          },
+          "gate": "topic-choice",
+          "content_state": "researching",
+          "pending_state": "topic_pending",
+          "choice": "topic-candidates",
+          "artifact_categories": {
+            "topic-candidates": "topics",
+            "topic-report": "topics"
+          }
+        },
+        {
+          "id": "topic-framework",
+          "agent_id": "content-topic-planner",
+          "objective": "围绕用户选中的一项编写开头、主体和结尾",
+          "outputs": {
+            "topic-card": "md"
+          },
+          "content_state": "topic_confirmed",
+          "artifact_categories": {
+            "topic-card": "topics"
+          }
+        }
+      ]
+    },
+    "topic-selection": {
+      "scope": "topic",
+      "category": "topics",
+      "defaults": {
+        "topic_count": 5
+      },
+      "stages": [
+        {
+          "id": "topic-candidates",
+          "agent_id": "content-topic-planner",
+          "objective": "交付候选选题与八维评价，等待用户选择一项",
+          "outputs": {
+            "topic-candidates": "json",
+            "topic-report": "md"
+          },
+          "gate": "topic-choice",
+          "content_state": "researching",
+          "pending_state": "topic_pending",
+          "choice": "topic-candidates"
+        },
+        {
+          "id": "topic-framework",
+          "agent_id": "content-topic-planner",
+          "objective": "围绕用户选中的一项编写开头、主体和结尾",
+          "outputs": {
+            "topic-card": "md"
+          },
+          "content_state": "topic_confirmed"
+        }
+      ]
+    },
+    "content-production": {
+      "scope": "content",
+      "category": "production",
+      "depends_on": [
+        "selected-topic"
+      ],
+      "stages": [
+        {
+          "id": "book-1",
+          "agent_id": "book-copywriter",
+          "objective": "确认目标读者及阅读习惯",
+          "outputs": {
+            "book-step-1": "md"
+          },
+          "gate": "book-1-accepted",
+          "when": {
+            "specialty": "book"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "book-2",
+          "agent_id": "book-copywriter",
+          "objective": "核实书籍与作者并标注信息出处",
+          "outputs": {
+            "book-step-2": "md"
+          },
+          "gate": "book-2-accepted",
+          "when": {
+            "specialty": "book"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "book-title-choice",
+          "agent_id": "book-copywriter",
+          "objective": "提供五个荐书标题供用户挑选，确认后使用选定标题完成第三步口播",
+          "outputs": {
+            "book-titles": "json"
+          },
+          "gate": "book-title-selected",
+          "when": {
+            "specialty": "book"
+          },
+          "content_state": "writing",
+          "choice": "book-titles"
+        },
+        {
+          "id": "book-3",
+          "agent_id": "book-copywriter",
+          "objective": "用已选标题交付原流程第三步的完整荐书口播",
+          "outputs": {
+            "book-step-3": "md"
+          },
+          "gate": "book-3-accepted",
+          "when": {
+            "specialty": "book"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "book-4",
+          "agent_id": "book-copywriter",
+          "objective": "按用户反馈优化口播、表达和配图安排，等待确认",
+          "outputs": {
+            "book-step-4": "md"
+          },
+          "gate": "book-4-accepted",
+          "when": {
+            "specialty": "book"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "book-5",
+          "agent_id": "book-copywriter",
+          "objective": "交付优化说明、依据和主观自评，等待用户确认",
+          "outputs": {
+            "book-step-5": "md"
+          },
+          "gate": "book-5-accepted",
+          "when": {
+            "specialty": "book"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "quote-1",
+          "agent_id": "quote-rewriting",
+          "objective": "收集参考语录并核对出处",
+          "outputs": {
+            "quote-step-1": "md"
+          },
+          "gate": "quote-1-accepted",
+          "when": {
+            "specialty": "quote"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "quote-2",
+          "agent_id": "quote-rewriting",
+          "objective": "理解原意和情感",
+          "outputs": {
+            "quote-step-2": "md"
+          },
+          "gate": "quote-2-accepted",
+          "when": {
+            "specialty": "quote"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "quote-3",
+          "agent_id": "quote-rewriting",
+          "objective": "分析一般结构与修辞",
+          "outputs": {
+            "quote-step-3": "md"
+          },
+          "gate": "quote-3-accepted",
+          "when": {
+            "specialty": "quote"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "quote-4",
+          "agent_id": "quote-rewriting",
+          "objective": "提取核心概念",
+          "outputs": {
+            "quote-step-4": "md"
+          },
+          "gate": "quote-4-accepted",
+          "when": {
+            "specialty": "quote"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "quote-5",
+          "agent_id": "quote-rewriting",
+          "objective": "交付独立表达的词汇方案",
+          "outputs": {
+            "quote-step-5": "md"
+          },
+          "gate": "quote-5-accepted",
+          "when": {
+            "specialty": "quote"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "quote-6",
+          "agent_id": "quote-rewriting",
+          "objective": "按确认的方向交付原创语句",
+          "outputs": {
+            "quote-step-6": "md"
+          },
+          "gate": "quote-6-accepted",
+          "when": {
+            "specialty": "quote"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-1",
+          "agent_id": "fiction-writing-agent",
+          "objective": "一句话概括",
+          "outputs": {
+            "fiction-step-1": "md"
+          },
+          "gate": "fiction-1-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-2",
+          "agent_id": "fiction-writing-agent",
+          "objective": "五句一段概括",
+          "outputs": {
+            "fiction-step-2": "md"
+          },
+          "gate": "fiction-2-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-3",
+          "agent_id": "fiction-writing-agent",
+          "objective": "一页人物介绍",
+          "outputs": {
+            "fiction-step-3": "md"
+          },
+          "gate": "fiction-3-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-4",
+          "agent_id": "fiction-writing-agent",
+          "objective": "一页故事大纲",
+          "outputs": {
+            "fiction-step-4": "md"
+          },
+          "gate": "fiction-4-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-5",
+          "agent_id": "fiction-writing-agent",
+          "objective": "人物背景大纲",
+          "outputs": {
+            "fiction-step-5": "md"
+          },
+          "gate": "fiction-5-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-6",
+          "agent_id": "fiction-writing-agent",
+          "objective": "四页大纲",
+          "outputs": {
+            "fiction-step-6": "md"
+          },
+          "gate": "fiction-6-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-7",
+          "agent_id": "fiction-writing-agent",
+          "objective": "人物宝典",
+          "outputs": {
+            "fiction-step-7": "md"
+          },
+          "gate": "fiction-7-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-8",
+          "agent_id": "fiction-writing-agent",
+          "objective": "场景清单",
+          "outputs": {
+            "fiction-step-8": "md"
+          },
+          "gate": "fiction-8-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-9",
+          "agent_id": "fiction-writing-agent",
+          "objective": "逐场规划",
+          "outputs": {
+            "fiction-step-9": "md"
+          },
+          "gate": "fiction-9-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "fiction-10",
+          "agent_id": "fiction-writing-agent",
+          "objective": "交付约定范围的原创正文",
+          "outputs": {
+            "fiction-step-10": "md"
+          },
+          "gate": "fiction-10-accepted",
+          "when": {
+            "specialty": "fiction"
+          },
+          "content_state": "writing"
+        },
+        {
+          "id": "copy-writing",
+          "agent_id": "copywriting-agent",
+          "objective": "生成标题、封面文案与可用正文。专项成果沿用已确认版本",
+          "outputs": {
+            "copywriting": "md"
+          },
+          "gate": "copy-accepted",
+          "content_state": "writing",
+          "pending_state": "copy_pending"
+        },
+        {
+          "id": "script-writing",
+          "agent_id": "short-video-script",
+          "objective": "将已确认文案写为可拍脚本",
+          "outputs": {
+            "video-script": "md"
+          },
+          "gate": "script-accepted",
+          "when": {
+            "format": "video"
+          },
+          "content_state": "scripting",
+          "pending_state": "script_pending"
+        },
+        {
+          "id": "video-production",
+          "agent_id": "video-editing-script",
+          "objective": "生成逐镜分镜、素材清单、剪辑指导以及需要的图像或视频提示词",
+          "outputs": {
+            "storyboard": "md",
+            "asset-list": "md",
+            "editing-guide": "md",
+            "media-prompts": "md"
+          },
+          "when": {
+            "format": "video"
+          },
+          "content_state": "producing"
+        },
+        {
+          "id": "graphic-production",
+          "agent_id": "ai-media-studio-orchestrator",
+          "objective": "整理图文版式、文字、封面、素材与图片提示词",
+          "outputs": {
+            "graphic-package": "md",
+            "asset-list": "md",
+            "media-prompts": "md"
+          },
+          "when": {
+            "format": "graphic"
+          },
+          "content_state": "producing"
+        }
+      ]
+    },
+    "review-publishing": {
+      "scope": "content",
+      "category": "publishing",
+      "depends_on": [
+        "content-production"
+      ],
+      "stages": [
+        {
+          "id": "compliance-audit",
+          "agent_id": "ai-media-studio-orchestrator",
+          "objective": "逐项核查计划发布的标题、正文、素材和声明",
+          "outputs": {
+            "review-report": "md"
+          },
+          "platform_agents": {
+            "xiaohongshu": "xiaohongshu-copy-audit"
+          },
+          "content_state": "reviewing"
+        },
+        {
+          "id": "review-revision",
+          "agent_id": "ai-media-studio-orchestrator",
+          "objective": "整理修改对照、最终发布稿和结构化风险判定",
+          "outputs": {
+            "final-copy": "md",
+            "review-decision": "json"
+          },
+          "gate": "revision-accepted",
+          "platform_agents": {
+            "xiaohongshu": "xiaohongshu-copy-audit"
+          },
+          "content_state": "reviewing",
+          "pending_state": "reviewing"
+        },
+        {
+          "id": "timing",
+          "agent_id": "publishing-time",
+          "objective": "交付主备时段、账户数据或试发依据、时区和复盘方法",
+          "outputs": {
+            "publishing-plan": "md"
+          },
+          "content_state": "reviewing"
+        },
+        {
+          "id": "publish-check",
+          "agent_id": "ai-media-studio-orchestrator",
+          "objective": "将获准的成品版本与检查清单绑定，请用户明确确认人工发布",
+          "outputs": {
+            "publishing-checklist": "md"
+          },
+          "gate": "publish-authorized",
+          "content_state": "reviewing",
+          "pending_state": "ready_to_publish"
+        },
+        {
+          "id": "manual-publication",
+          "agent_id": "ai-media-studio-orchestrator",
+          "objective": "等待用户实际发布后提交真实链接和时间",
+          "outputs": {},
+          "manual": true,
+          "content_state": "ready_to_publish"
+        }
+      ]
+    },
+    "comment-operations": {
+      "scope": "content",
+      "category": "publishing",
+      "depends_on": [
+        "published"
+      ],
+      "stages": [
+        {
+          "id": "comment-intake",
+          "agent_id": "comment-reply-designer",
+          "objective": "核对已发布文案、受众与真实评论或反馈来源",
+          "outputs": {
+            "comment-intake": "md"
+          },
+          "gate": "comment-inputs-accepted",
+          "require_input": true
+        },
+        {
+          "id": "comment-concept",
+          "agent_id": "comment-reply-designer",
+          "objective": "说明对真实反馈的理解和回复思路",
+          "outputs": {
+            "comment-concept": "md"
+          },
+          "gate": "comment-approach-accepted"
+        },
+        {
+          "id": "comment-replies",
+          "agent_id": "comment-reply-designer",
+          "objective": "交付十条建议回复和互动话术",
+          "outputs": {
+            "comment-replies": "md"
+          },
+          "gate": "comment-replies-accepted"
+        },
+        {
+          "id": "comment-insights",
+          "agent_id": "ai-media-studio-orchestrator",
+          "objective": "提取待验证的受众需求与后续选题，保存互动记录或标注待执行",
+          "outputs": {
+            "comment-log": "md",
+            "topic-leads": "md"
+          },
+          "artifact_categories": {
+            "topic-leads": "topics"
+          }
+        }
+      ]
+    },
+    "weekly-review": {
+      "scope": "account",
+      "category": "analytics",
+      "stages": [
+        {
+          "id": "metrics-analysis",
+          "agent_id": "ai-media-studio-orchestrator",
+          "objective": "按发布时间范围与相同观察窗口分析作品的真实数据",
+          "outputs": {
+            "weekly-review": "md"
+          }
+        },
+        {
+          "id": "next-topics",
+          "agent_id": "content-topic-planner",
+          "objective": "结合可核验的需求与可用数据拟定下周选题和排期",
+          "outputs": {
+            "next-week-plan": "md"
+          },
+          "artifact_categories": {
+            "next-week-plan": "topics"
+          }
+        },
+        {
+          "id": "strategy-review",
+          "agent_id": "ip-full-cycle-advisor",
+          "objective": "形成策略变更方案，分开描述观测事实与待验证假设",
+          "outputs": {
+            "strategy-review": "md",
+            "profile-patch": "json"
+          },
+          "gate": "strategy-accepted"
+        }
+      ]
+    },
+    "strategy-update": {
+      "scope": "account",
+      "category": "profile",
+      "stages": [
+        {
+          "id": "strategy-proposal",
+          "agent_id": "ip-full-cycle-advisor",
+          "objective": "比较现有 IP 方向与用户提出的变更，给出调整目标与影响",
+          "outputs": {
+            "strategy-review": "md",
+            "profile-patch": "json"
+          },
+          "gate": "strategy-accepted",
+          "required_options": [
+            "requested_change"
+          ]
+        }
+      ]
+    },
+    "publishing-queue": {
+      "scope": "account",
+      "category": "publishing",
+      "stages": [
+        {
+          "id": "weekly-schedule",
+          "agent_id": "publishing-time",
+          "objective": "基于真实待发作品、用户目标和时区整理周发布计划",
+          "outputs": {
+            "publishing-plan": "md"
+          }
+        }
+      ]
+    }
+  }
+}

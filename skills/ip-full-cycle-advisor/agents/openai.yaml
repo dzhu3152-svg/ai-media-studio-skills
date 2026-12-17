@@ -1,0 +1,4 @@
+interface:
+  display_name: "IP 全链路优化顾问"
+  short_description: "帮你梳理账号的问题，确定差异化定位和人设，再给出可以直接拍、发和复盘的内容与受众运营方案。，按原业务步骤逐步完成并确认"
+  default_prompt: "使用 $ip-full-cycle-advisor，根据我提供的资料完成当前阶段任务。"

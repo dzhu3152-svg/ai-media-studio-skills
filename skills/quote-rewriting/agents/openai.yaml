@@ -1,0 +1,6 @@
+interface:
+  display_name: "名人仿写智能体"
+  short_description: "语录结构拆解、原创表达与逐步确认，按原业务步骤逐步完成并确认"
+  default_prompt: "使用 $quote-rewriting，根据我提供的资料完成当前阶段任务。"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"

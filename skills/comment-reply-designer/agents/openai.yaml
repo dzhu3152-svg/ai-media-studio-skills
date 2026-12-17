@@ -1,0 +1,6 @@
+interface:
+  display_name: "评论区金句引导回复设计师"
+  short_description: "评论区互动话术与十条回复建议，按原业务步骤逐步完成并确认"
+  default_prompt: "使用 $comment-reply-designer，根据我提供的资料完成当前阶段任务。"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"

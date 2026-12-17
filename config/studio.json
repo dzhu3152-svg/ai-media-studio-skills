@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "name": "AI-Media-Studio",
+  "marketplace": "ai-media-studio",
+  "orchestrator": "ai-media-studio-orchestrator",
+  "timezone": "Asia/Shanghai",
+  "metrics_windows_hours": [
+    24,
+    72,
+    168
+  ],
+  "metrics_tolerance_hours": {
+    "24": 6,
+    "72": 12,
+    "168": 24
+  },
+  "content_states": [
+    "idea",
+    "researching",
+    "topic_pending",
+    "topic_confirmed",
+    "writing",
+    "copy_pending",
+    "scripting",
+    "script_pending",
+    "producing",
+    "reviewing",
+    "revision_required",
+    "ready_to_publish",
+    "published",
+    "analyzing",
+    "completed",
+    "archived",
+    "blocked"
+  ],
+  "profile_fields": [
+    "name",
+    "platforms",
+    "launch_platform",
+    "objective",
+    "content_direction",
+    "positioning",
+    "persona",
+    "audience",
+    "business_model",
+    "content_goals",
+    "language_style",
+    "visual_style",
+    "research_sources",
+    "competitors",
+    "timezone"
+  ],
+  "source_states": [
+    "connected",
+    "available",
+    "manual",
+    "unavailable",
+    "unverified"
+  ],
+  "source_defaults": {
+    "web-search": "unverified",
+    "user-file": "manual",
+    "dashboard-screenshot": "manual",
+    "csv": "manual",
+    "excel": "manual",
+    "public-platform": "unverified",
+    "authorized-api": "unverified",
+    "mcp": "unverified",
+    "local-knowledge": "available",
+    "image-generation": "unverified",
+    "video-generation": "unverified",
+    "user-feedback": "manual"
+  }
+}

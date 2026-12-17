@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "platforms": {
+    "douyin": {
+      "display_name": "抖音",
+      "publication_domains": [
+        "douyin.com",
+        "iesdouyin.com"
+      ]
+    },
+    "xiaohongshu": {
+      "display_name": "小红书",
+      "publication_domains": [
+        "xiaohongshu.com",
+        "xhslink.com"
+      ]
+    },
+    "bilibili": {
+      "display_name": "哔哩哔哩",
+      "publication_domains": [
+        "bilibili.com",
+        "b23.tv"
+      ]
+    },
+    "wechat-channels": {
+      "display_name": "微信视频号",
+      "publication_domains": [
+        "weixin.qq.com",
+        "weixinbridge.com"
+      ]
+    },
+    "wechat-official": {
+      "display_name": "微信公众号",
+      "publication_domains": [
+        "mp.weixin.qq.com"
+      ]
+    },
+    "weibo": {
+      "display_name": "微博",
+      "publication_domains": [
+        "weibo.com",
+        "weibo.cn"
+      ]
+    },
+    "kuaishou": {
+      "display_name": "快手",
+      "publication_domains": [
+        "kuaishou.com",
+        "gifshow.com"
+      ]
+    },
+    "other": {
+      "display_name": "其他",
+      "publication_domains": []
+    }
+  }
+}

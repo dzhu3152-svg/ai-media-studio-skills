@@ -1,0 +1,6 @@
+interface:
+  display_name: "IP 语言风格智能体"
+  short_description: "拆解录音与转写，建立语言风格配置，按原业务步骤逐步完成并确认"
+  default_prompt: "使用 $ip-language-style，根据我提供的资料完成当前阶段任务。"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"

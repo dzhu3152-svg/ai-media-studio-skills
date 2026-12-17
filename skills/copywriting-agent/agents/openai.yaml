@@ -1,0 +1,6 @@
+interface:
+  display_name: "文案创作智能体"
+  short_description: "多平台文案、口播稿与系列创作，按原业务步骤逐步完成并确认"
+  default_prompt: "使用 $copywriting-agent，根据我提供的资料完成当前阶段任务。"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"

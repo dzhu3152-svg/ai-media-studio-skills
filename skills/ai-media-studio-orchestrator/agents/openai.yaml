@@ -1,0 +1,4 @@
+interface:
+  display_name: "自媒体内容生产总控"
+  short_description: "调用14项专业技能，管理搜索对标、多账号内容生产、审核及版本确认，按原业务步骤逐步完成并确认"
+  default_prompt: "使用 $ai-media-studio-orchestrator，根据我提供的资料完成当前阶段任务。"

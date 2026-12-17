@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-media-studio-skills",
+  "version": "1.1.0",
+  "description": "自媒体内容生产总控与14项中文专业技能，涵盖IP、选题、创作、剪辑、审核、对标搜索和复盘。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "自媒体智能体通用版",
+        "category": "Productivity",
+        "shortDescription": "总控与14项自媒体专业技能",
+        "longDescription": "自媒体内容生产总控与14项中文专业技能，涵盖IP、选题、创作、剪辑、审核、对标搜索和复盘。",
+        "defaultPrompt": [
+          "用总控诊断我的IP，逐步确认定位和人设。",
+          "查抖音和小红书的对标作品，核验互动数据和原链接。",
+          "策划五个选题，确认后继续创作。"
+        ]
+      }
+    }
+  }
+}

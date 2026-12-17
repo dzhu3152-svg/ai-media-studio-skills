@@ -1,0 +1,550 @@
+{
+  "schema_version": "1.0",
+  "agents": [
+    {
+      "agent_id": "ai-media-studio-orchestrator",
+      "display_name": "自媒体内容生产总控",
+      "department": "studio",
+      "version": "1.1.0",
+      "skill_path": "skills/ai-media-studio-orchestrator/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "调用14项专业技能，管理搜索对标、多账号内容生产、审核及版本确认",
+      "triggers": [
+        "创建、切换或查看账号",
+        "搜索作品或博主、读取分享链接、保存对标或将参考用于选题",
+        "内容策划、制作、审核、发布和复盘",
+        "继续任务"
+      ],
+      "required_inputs": [
+        "用户目标",
+        "账号业务任务所需的 account_id 或建号资料"
+      ],
+      "optional_inputs": [
+        "公开搜索词、作品或博主链接、已保存搜索 ID",
+        "已保存任务",
+        "用户提供的证据"
+      ],
+      "outputs": [
+        "带原链接的搜索记录及对标资料",
+        "本轮 CSV 与累计抖音作品 CSV",
+        "工作流任务、产物、版本确认、缺口"
+      ],
+      "confirmation_gates": [
+        "publish-authorized",
+        "revision-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "native_skill_name": "ai-media-studio-orchestrator",
+      "source_sha256": "fc0bd57ea13f56d35a827458e02494ed067580c37e8888b3ff309c3b08c480a4"
+    },
+    {
+      "agent_id": "ip-full-cycle-advisor",
+      "display_name": "IP 全链路优化顾问",
+      "department": "ip-strategy",
+      "version": "1.0.0",
+      "skill_path": "skills/ip-full-cycle-advisor/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "帮你梳理账号的问题，确定差异化定位和人设，再给出可以直接拍、发和复盘的内容与受众运营方案。",
+      "triggers": [
+        "IP诊断",
+        "定位重建",
+        "人设",
+        "受众报告"
+      ],
+      "required_inputs": [
+        "IP名称",
+        "首发平台",
+        "内容形式或拟定方向",
+        "已有受众信息或暂无",
+        "核心诉求"
+      ],
+      "optional_inputs": [
+        "代表作品",
+        "后台截图",
+        "评论"
+      ],
+      "outputs": [
+        "诊断",
+        "核心定位",
+        "人设",
+        "内容规划",
+        "受众报告"
+      ],
+      "confirmation_gates": [
+        "ip-diagnosis-accepted",
+        "ip-positioning-accepted",
+        "strategy-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "4a6e5701e3dd533f6e14c457afac3460a7d94e185e0eb69cd4dc33300b87e79e",
+      "native_skill_name": "ip-full-cycle-advisor"
+    },
+    {
+      "agent_id": "short-video-script",
+      "display_name": "短视频脚本设计智能体",
+      "department": "content-creation",
+      "version": "1.0.0",
+      "skill_path": "skills/short-video-script/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "人设、干货、商业短视频脚本与分镜",
+      "triggers": [
+        "人设、干货或商业短视频",
+        "脚本"
+      ],
+      "required_inputs": [
+        "已确认文案",
+        "主题",
+        "受众",
+        "核心信息",
+        "内容类型"
+      ],
+      "optional_inputs": [
+        "时长",
+        "资源限制",
+        "竞品差异"
+      ],
+      "outputs": [
+        "开头与互动设计",
+        "视频脚本"
+      ],
+      "confirmation_gates": [
+        "script-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "b260e99c9aefa180bdfd044b6ec7a9fc30593cb7f6985925ce5cc92ac6c6e05f",
+      "native_skill_name": "short-video-script"
+    },
+    {
+      "agent_id": "visual-style",
+      "display_name": "视觉风格智能体",
+      "department": "ip-strategy",
+      "version": "1.0.0",
+      "skill_path": "skills/visual-style/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "截图分析、封面模板、配色与视频包装",
+      "triggers": [
+        "参考截图",
+        "配色",
+        "封面",
+        "视频包装"
+      ],
+      "required_inputs": [
+        "实际参考截图"
+      ],
+      "optional_inputs": [
+        "品牌约束",
+        "字体",
+        "历史包装"
+      ],
+      "outputs": [
+        "截图观察",
+        "视觉规范",
+        "封面模板",
+        "包装建议"
+      ],
+      "confirmation_gates": [],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "e93d4c76e892491c017eaf6694606d8f4ea31c210a228e2b16b42805ca44620e",
+      "native_skill_name": "visual-style"
+    },
+    {
+      "agent_id": "content-topic-planner",
+      "display_name": "内容策划与选题智能体",
+      "department": "content-research",
+      "version": "1.0.0",
+      "skill_path": "skills/content-topic-planner/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "热点结合受众需求，生成选题与内容框架",
+      "triggers": [
+        "选题",
+        "关键词",
+        "内容框架"
+      ],
+      "required_inputs": [
+        "关键词或主题",
+        "当前受众",
+        "平台与使用场景"
+      ],
+      "optional_inputs": [
+        "可核验趋势数据",
+        "对标案例",
+        "历史选题"
+      ],
+      "outputs": [
+        "至少五个差异化候选",
+        "选定题目后的内容框架"
+      ],
+      "confirmation_gates": [
+        "topic-choice"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "3562a0764119c146a4a25da584682e92a98c7a77754370d608b17f3dfe9b7568",
+      "native_skill_name": "content-topic-planner"
+    },
+    {
+      "agent_id": "trend-analysis",
+      "display_name": "趋势分析智能体",
+      "department": "content-research",
+      "version": "1.0.0",
+      "skill_path": "skills/trend-analysis/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "联网热点、关键词、竞品与趋势分析",
+      "triggers": [
+        "实时热点",
+        "关键词趋势",
+        "对标"
+      ],
+      "required_inputs": [
+        "行业或关键词",
+        "平台",
+        "时间范围"
+      ],
+      "optional_inputs": [
+        "指定竞品",
+        "历史报告",
+        "外部数据"
+      ],
+      "outputs": [
+        "带日期及来源的热点、趋势、竞品证据",
+        "数据缺口"
+      ],
+      "confirmation_gates": [],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "b48ec94a867a7923b85fd36a600e900bf4dc2fe264d724bb783d6651cb82bf68",
+      "native_skill_name": "trend-analysis"
+    },
+    {
+      "agent_id": "ip-language-style",
+      "display_name": "IP 语言风格智能体",
+      "department": "ip-strategy",
+      "version": "1.0.0",
+      "skill_path": "skills/ip-language-style/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "拆解录音与转写，建立语言风格配置",
+      "triggers": [
+        "语言风格",
+        "录音",
+        "转写",
+        "说话特征"
+      ],
+      "required_inputs": [
+        "已授权录音或转写"
+      ],
+      "optional_inputs": [
+        "迁移主题",
+        "已确认风格"
+      ],
+      "outputs": [
+        "原业务 JSON，包含 style_tags、core_features、generated_text"
+      ],
+      "confirmation_gates": [
+        "language-style-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "5efc253f8315046c484ddb87e51a12600f8393a1a587dcc9a62eaea676ef9fd2",
+      "native_skill_name": "ip-language-style"
+    },
+    {
+      "agent_id": "copywriting-agent",
+      "display_name": "文案创作智能体",
+      "department": "content-creation",
+      "version": "1.0.0",
+      "skill_path": "skills/copywriting-agent/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "多平台文案、口播稿与系列创作",
+      "triggers": [
+        "口播稿",
+        "图文",
+        "标题",
+        "系列文案"
+      ],
+      "required_inputs": [
+        "已选选题",
+        "场景、受众与长度",
+        "风格",
+        "核心信息或卖点"
+      ],
+      "optional_inputs": [
+        "对标文案",
+        "商业目标",
+        "品牌要求"
+      ],
+      "outputs": [
+        "标题",
+        "封面文字",
+        "文案初稿或修订"
+      ],
+      "confirmation_gates": [
+        "copy-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "558391575b8df9926a9f3ad0b49be8c94a8dad641b92813fe30d7db8edc66cd9",
+      "native_skill_name": "copywriting-agent"
+    },
+    {
+      "agent_id": "publishing-time",
+      "display_name": "发布时间管理智能体",
+      "department": "review-publishing",
+      "version": "1.0.0",
+      "skill_path": "skills/publishing-time/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "发布时间推荐、备选时段与数据复盘",
+      "triggers": [
+        "发布时间",
+        "排期",
+        "试发"
+      ],
+      "required_inputs": [
+        "平台",
+        "内容",
+        "受众",
+        "发布目标",
+        "时区"
+      ],
+      "optional_inputs": [
+        "账号活跃数据",
+        "历史发布时间"
+      ],
+      "outputs": [
+        "主备建议",
+        "依据或试发假设",
+        "复盘口径"
+      ],
+      "confirmation_gates": [],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "a50953c227e07557924682aefd1ef6af6bd3d7dca462f2a39257e0b9b0ac02b8",
+      "native_skill_name": "publishing-time"
+    },
+    {
+      "agent_id": "xiaohongshu-copy-audit",
+      "display_name": "小红书文案违禁词审核员",
+      "department": "review-publishing",
+      "version": "1.0.0",
+      "skill_path": "skills/xiaohongshu-copy-audit/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "文案风险扫描、标记与合规改写",
+      "triggers": [
+        "小红书文案风险",
+        "合规改写"
+      ],
+      "required_inputs": [
+        "待审核稿",
+        "适用平台及证据状态"
+      ],
+      "optional_inputs": [
+        "最新规则、官方来源、素材授权"
+      ],
+      "outputs": [
+        "风险扫描",
+        "修改建议",
+        "修订文案"
+      ],
+      "confirmation_gates": [
+        "revision-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "7a5c55624b80bccb701f7dffe15e66d2406af121e4cdfeb98cc902d231c2d662",
+      "native_skill_name": "xiaohongshu-copy-audit"
+    },
+    {
+      "agent_id": "quote-rewriting",
+      "display_name": "名人仿写智能体",
+      "department": "content-creation",
+      "version": "1.0.0",
+      "skill_path": "skills/quote-rewriting/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "语录结构拆解、原创表达与逐步确认",
+      "triggers": [
+        "语录拆解",
+        "原创表达"
+      ],
+      "required_inputs": [
+        "用户提供的参考语录"
+      ],
+      "optional_inputs": [
+        "出处",
+        "目标语境"
+      ],
+      "outputs": [
+        "理解、结构、关键词、原创表达"
+      ],
+      "confirmation_gates": [
+        "quote-1-accepted",
+        "quote-2-accepted",
+        "quote-3-accepted",
+        "quote-4-accepted",
+        "quote-5-accepted",
+        "quote-6-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "da8bb01e66a3e4ad7d923b359f20ded235fb2568555666bae59085b5c115aebd",
+      "native_skill_name": "quote-rewriting"
+    },
+    {
+      "agent_id": "book-copywriter",
+      "display_name": "书籍推荐文案创作助手",
+      "department": "content-creation",
+      "version": "1.0.0",
+      "skill_path": "skills/book-copywriter/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "联网查书、标题、荐书口播与复盘",
+      "triggers": [
+        "荐书",
+        "标题",
+        "书评口播"
+      ],
+      "required_inputs": [
+        "目标读者",
+        "书名"
+      ],
+      "optional_inputs": [
+        "作者、版本",
+        "出版机构来源",
+        "已选标题"
+      ],
+      "outputs": [
+        "核验书目",
+        "五个标题",
+        "口播、优化和自评"
+      ],
+      "confirmation_gates": [
+        "book-1-accepted",
+        "book-2-accepted",
+        "book-3-accepted",
+        "book-4-accepted",
+        "book-5-accepted",
+        "book-title-selected"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "e56776401d27ae961cdb11f093c7e7b0f0eac7f106f8cf8c33bacdbc28b17596",
+      "native_skill_name": "book-copywriter"
+    },
+    {
+      "agent_id": "video-editing-script",
+      "display_name": "视频文稿剪辑智能体",
+      "department": "production",
+      "version": "1.0.0",
+      "skill_path": "skills/video-editing-script/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "忠实原文的分镜、时长与剪辑提示",
+      "triggers": [
+        "分镜",
+        "原文拆分",
+        "剪辑指导"
+      ],
+      "required_inputs": [
+        "已确认脚本或原文"
+      ],
+      "optional_inputs": [
+        "视觉规范",
+        "时长",
+        "素材约束"
+      ],
+      "outputs": [
+        "原文逐镜映射",
+        "分镜和时长",
+        "素材清单",
+        "转场和提示词"
+      ],
+      "confirmation_gates": [],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "c7fc4528e6973d9ba3a59075538acc979d78134b22067b28acdb6dce12e4396d",
+      "native_skill_name": "video-editing-script"
+    },
+    {
+      "agent_id": "comment-reply-designer",
+      "display_name": "评论区金句引导回复设计师",
+      "department": "growth",
+      "version": "1.0.0",
+      "skill_path": "skills/comment-reply-designer/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "评论区互动话术与十条回复建议",
+      "triggers": [
+        "评论反馈",
+        "互动",
+        "回复建议"
+      ],
+      "required_inputs": [
+        "原作品",
+        "目标受众",
+        "真实评论或反馈"
+      ],
+      "optional_inputs": [
+        "评论时间",
+        "互动目标"
+      ],
+      "outputs": [
+        "执行思路",
+        "十条回复建议"
+      ],
+      "confirmation_gates": [
+        "comment-approach-accepted",
+        "comment-inputs-accepted",
+        "comment-replies-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "ca894c0276282c2521ce2bcf4450b2e9a2245693d0c84ec74279ba07c493c25a",
+      "native_skill_name": "comment-reply-designer"
+    },
+    {
+      "agent_id": "fiction-writing-agent",
+      "display_name": "AI 小说创作智能体",
+      "department": "content-creation",
+      "version": "1.0.0",
+      "skill_path": "skills/fiction-writing-agent/SKILL.md",
+      "invocation_method": "agent_skill_or_bundled_instructions",
+      "description": "十步小说构思、大纲与原创全文",
+      "triggers": [
+        "小说",
+        "原创故事",
+        "十步写作"
+      ],
+      "required_inputs": [
+        "主题",
+        "题材"
+      ],
+      "optional_inputs": [
+        "篇幅",
+        "视角",
+        "章节范围"
+      ],
+      "outputs": [
+        "分步构思",
+        "人物",
+        "大纲",
+        "场景",
+        "原创正文"
+      ],
+      "confirmation_gates": [
+        "fiction-1-accepted",
+        "fiction-10-accepted",
+        "fiction-2-accepted",
+        "fiction-3-accepted",
+        "fiction-4-accepted",
+        "fiction-5-accepted",
+        "fiction-6-accepted",
+        "fiction-7-accepted",
+        "fiction-8-accepted",
+        "fiction-9-accepted"
+      ],
+      "enabled": true,
+      "native_installation": "target_host_unverified",
+      "source_sha256": "0644f825fc2ac3c4c7d0a4cdfae670b1690484818e8402ee523392d6beba2ab0",
+      "native_skill_name": "fiction-writing-agent"
+    }
+  ]
+}

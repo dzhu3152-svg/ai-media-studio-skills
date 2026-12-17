@@ -1,0 +1,110 @@
+{
+  "version": "1.1.0",
+  "agents": {
+    "fiction-writing-agent": {
+      "original_archive": "AI 小说创作智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "1507b8ae12f24c64cd6b97bc3121d72233487206fffcc5d541241c8fda39deb9",
+      "original_skill_sha256": "0644f825fc2ac3c4c7d0a4cdfae670b1690484818e8402ee523392d6beba2ab0",
+      "portable_skill_sha256": "0644f825fc2ac3c4c7d0a4cdfae670b1690484818e8402ee523392d6beba2ab0"
+    },
+    "ip-full-cycle-advisor": {
+      "original_archive": "IP 全链路优化顾问-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "0b8e4354d1d5f221c2f0a1b86a68785e7ccf54bd7513256674f8b724a649d298",
+      "original_skill_sha256": "4a6e5701e3dd533f6e14c457afac3460a7d94e185e0eb69cd4dc33300b87e79e",
+      "portable_skill_sha256": "4a6e5701e3dd533f6e14c457afac3460a7d94e185e0eb69cd4dc33300b87e79e"
+    },
+    "ip-language-style": {
+      "original_archive": "IP 语言风格智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "a1e0831fcba0127e3b1761f20f7c704dbc944be3945cc6f3edba05ab4854585c",
+      "original_skill_sha256": "5efc253f8315046c484ddb87e51a12600f8393a1a587dcc9a62eaea676ef9fd2",
+      "portable_skill_sha256": "5efc253f8315046c484ddb87e51a12600f8393a1a587dcc9a62eaea676ef9fd2"
+    },
+    "book-copywriter": {
+      "original_archive": "书籍推荐文案创作助手-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "dbd090a292ee39753bc0d0b8e8b9340bc30b8149a1d2a66a9cda224c4e499f3b",
+      "original_skill_sha256": "e56776401d27ae961cdb11f093c7e7b0f0eac7f106f8cf8c33bacdbc28b17596",
+      "portable_skill_sha256": "e56776401d27ae961cdb11f093c7e7b0f0eac7f106f8cf8c33bacdbc28b17596"
+    },
+    "content-topic-planner": {
+      "original_archive": "内容策划与选题智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "6ed8e3e33773fd70f339e29c03e4994df042233afe0da6ed0e1ca603ea2c9e4e",
+      "original_skill_sha256": "3562a0764119c146a4a25da584682e92a98c7a77754370d608b17f3dfe9b7568",
+      "portable_skill_sha256": "3562a0764119c146a4a25da584682e92a98c7a77754370d608b17f3dfe9b7568"
+    },
+    "publishing-time": {
+      "original_archive": "发布时间管理智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "6613ba9b2d088a1f92e872628a4af670116b228d4158001750e81aae7d3a734b",
+      "original_skill_sha256": "a50953c227e07557924682aefd1ef6af6bd3d7dca462f2a39257e0b9b0ac02b8",
+      "portable_skill_sha256": "a50953c227e07557924682aefd1ef6af6bd3d7dca462f2a39257e0b9b0ac02b8"
+    },
+    "quote-rewriting": {
+      "original_archive": "名人仿写智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "c1a8086d4c12acf8c28d6e32ad7540cd0ede0556b26ad49d4f0a0f51629027dd",
+      "original_skill_sha256": "da8bb01e66a3e4ad7d923b359f20ded235fb2568555666bae59085b5c115aebd",
+      "portable_skill_sha256": "da8bb01e66a3e4ad7d923b359f20ded235fb2568555666bae59085b5c115aebd"
+    },
+    "xiaohongshu-copy-audit": {
+      "original_archive": "小红书文案违禁词审核员-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "634894996f9e0e3a97c1ca07edc52b21ce090db4e68e96174a65dd464f21d1a1",
+      "original_skill_sha256": "7a5c55624b80bccb701f7dffe15e66d2406af121e4cdfeb98cc902d231c2d662",
+      "portable_skill_sha256": "7a5c55624b80bccb701f7dffe15e66d2406af121e4cdfeb98cc902d231c2d662"
+    },
+    "copywriting-agent": {
+      "original_archive": "文案创作智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "2ddfad8590ff7e1069e639fb184eaff228186c0c32d206804b2af81b51328415",
+      "original_skill_sha256": "558391575b8df9926a9f3ad0b49be8c94a8dad641b92813fe30d7db8edc66cd9",
+      "portable_skill_sha256": "558391575b8df9926a9f3ad0b49be8c94a8dad641b92813fe30d7db8edc66cd9"
+    },
+    "short-video-script": {
+      "original_archive": "短视频脚本设计智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "4ca562fbde4f05cbb02244398ef84e7260307622eab7576f029c493be8b8db65",
+      "original_skill_sha256": "b260e99c9aefa180bdfd044b6ec7a9fc30593cb7f6985925ce5cc92ac6c6e05f",
+      "portable_skill_sha256": "b260e99c9aefa180bdfd044b6ec7a9fc30593cb7f6985925ce5cc92ac6c6e05f"
+    },
+    "ai-media-studio-orchestrator": {
+      "original_archive": "自媒体内容生产总控-v1.0.5.zip",
+      "original_version": "1.0.5",
+      "archive_sha256": "009577167f7e8eb652de41a9a552e4d42562d475fecc3cad1a683a5b9a624ae1",
+      "original_skill_sha256": "b3780d2e14835821f1f35e55293e77380383a1d37466a2f55be250452c80448e",
+      "portable_skill_sha256": "fc0bd57ea13f56d35a827458e02494ed067580c37e8888b3ff309c3b08c480a4"
+    },
+    "visual-style": {
+      "original_archive": "视觉风格智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "ba4672138a5f0863b917c1015b82986ac51cb3c8e9f60675eb715c8880c12064",
+      "original_skill_sha256": "e93d4c76e892491c017eaf6694606d8f4ea31c210a228e2b16b42805ca44620e",
+      "portable_skill_sha256": "e93d4c76e892491c017eaf6694606d8f4ea31c210a228e2b16b42805ca44620e"
+    },
+    "video-editing-script": {
+      "original_archive": "视频文稿剪辑智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "3af7a14a40c9f021e7737b722382e0b937c3af95ac03cc8de5bc39eb47a6d3c0",
+      "original_skill_sha256": "c7fc4528e6973d9ba3a59075538acc979d78134b22067b28acdb6dce12e4396d",
+      "portable_skill_sha256": "c7fc4528e6973d9ba3a59075538acc979d78134b22067b28acdb6dce12e4396d"
+    },
+    "comment-reply-designer": {
+      "original_archive": "评论区金句引导回复设计师-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "17bfd805ae01fe00e12661a95df579fdd33df2ebce969d322cbb091acfbd1769",
+      "original_skill_sha256": "ca894c0276282c2521ce2bcf4450b2e9a2245693d0c84ec74279ba07c493c25a",
+      "portable_skill_sha256": "ca894c0276282c2521ce2bcf4450b2e9a2245693d0c84ec74279ba07c493c25a"
+    },
+    "trend-analysis": {
+      "original_archive": "趋势分析智能体-v1.0.0.zip",
+      "original_version": "1.0.0",
+      "archive_sha256": "a911d66af7b7314e451a76c8b44a4b6d6f5944e050861bd4d0c820cb3b6c4e7d",
+      "original_skill_sha256": "b48ec94a867a7923b85fd36a600e900bf4dc2fe264d724bb783d6651cb82bf68",
+      "portable_skill_sha256": "b48ec94a867a7923b85fd36a600e900bf4dc2fe264d724bb783d6651cb82bf68"
+    }
+  }
+}

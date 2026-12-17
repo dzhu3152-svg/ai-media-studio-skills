@@ -1,0 +1,5 @@
+* text=auto eol=lf
+skills/**/SKILL.md -text
+skills/ai-media-studio-orchestrator/references/specialists/*.md -text
+*.zip binary
+*.png binary

@@ -1,0 +1,6 @@
+interface:
+  display_name: "内容策划与选题智能体"
+  short_description: "热点结合受众需求，生成选题与内容框架，按原业务步骤逐步完成并确认"
+  default_prompt: "使用 $content-topic-planner，根据我提供的资料完成当前阶段任务。"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.png"
