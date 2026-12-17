@@ -2,13 +2,35 @@
 
 一套15项中文能力，由自媒体内容生产总控按需调度14项专业技能。采用 Agent Skills 开放规范，提供 Agent Plugins 清单、单技能安装包与完整对话指令。
 
+## 通过 GitHub 一键安装全部15个技能
+
+仓库已公开，可通过这个链接获取全部15项 Agent Skills：
+
+https://github.com/dzhu3152-svg/ai-media-studio-skills
+
+在目标 Agent 的项目目录中执行下面命令（需要 Node.js 22.20+）。安装器自动选择当前识别到的 Agent，安装全部15项技能：
+
+```sh
+npx -y skills@1.11.0 add https://github.com/dzhu3152-svg/ai-media-studio-skills --project --skill '*' --yes
+```
+
+也可以同时指定多个支持技能目录的宿主：
+
+```sh
+npx -y skills@1.11.0 add https://github.com/dzhu3152-svg/ai-media-studio-skills --project --skill '*' --agent codex claude-code openclaw --copy --yes
+```
+
+将链接直接交给有终端和技能安装能力的 Agent 时，可以使用以下指令：
+
+> 请从这个 GitHub 仓库安装全部15个 Agent Skills 到当前项目，按照 README 中的全量安装命令执行。安装后检查15个 SKILL.md 和总控内置的14项专业指令，并按中文技能列表反馈安装结果。
+
 ## 下载和安装
 
-从 [GitHub 发布页](https://github.com/dzhu3152-svg/ai-media-studio-skills/releases/tag/v1.1.0) 下载对应版本。仓库为私有，使用有访问权限的 GitHub 账号。
+从 [GitHub 发布页](https://github.com/dzhu3152-svg/ai-media-studio-skills/releases/tag/v1.1.0) 下载对应版本。公开仓库和安装包可直接访问。
 
 | Agent | 安装方式 |
 | --- | --- |
-| Codex、Claude Code、OpenClaw 等支持 Skill 目录的 Agent | 解压「自媒体智能体通用安装包」，将 `skills/` 下15个完整子目录放进项目或宿主的技能目录 |
+| Codex、Claude Code、OpenClaw 等支持 Skill 目录的 Agent | 使用上方 GitHub 一键安装命令，或解压完整安装包，将 `skills/` 下15个子目录放进项目或宿主技能目录 |
 | 豆包等有单 Skill ZIP 导入的平台 | 导入「自媒体内容生产总控-单技能」ZIP，保留 `references/`（内含全部14项专业指令） |
 | 支持 Agent Plugins 的宿主 | 使用完整包中的 `plugin.json` 和 `skills/` 按该宿主的插件入口安装 |
 | ChatGPT 自定义 GPT 或只能写提示词的 Agent | 上传 [通用对话版.md](通用对话版.md) 作为知识/附件，并设置指令要求按第一部分总控路由执行；只能粘贴时使用对应章节 |
@@ -23,7 +45,7 @@
 
 OpenClaw 用户可以将同样15个目录放进目标工作区的 `skills/` 中。见 [OpenClaw Skills](https://docs.openclaw.ai/tools/skills)。
 
-支持多个 Agent 的开放安装工具也可以从已解压的本地完整包安装。进入目标项目目录后运行 `npx skills add "完整包解压路径"` 并选择目标 Agent（工具要求 Node.js 22.20+）。见 [skills CLI](https://github.com/vercel-labs/skills/blob/main/README.md)。
+已下载完整安装包时，也可以进入目标项目后从解压目录安装全部技能，运行 `npx -y skills@1.11.0 add "完整包解压路径" --project --skill '*' --yes`。见 [skills CLI](https://github.com/vercel-labs/skills/blob/main/README.md)。
 
 ### 启动语
 
